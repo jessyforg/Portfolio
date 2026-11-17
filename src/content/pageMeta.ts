@@ -24,7 +24,7 @@ export const pageMeta = {
     path: '/',
     title: 'Jester Perez | Full-Stack Developer Portfolio',
     description:
-      'Jester Perez is an entry-level full-stack developer. See case studies of Kapital and TARAKI, web applications built with PHP, React, Node.js, and MySQL.',
+      'Jester Perez is an entry-level full-stack developer. See case studies of Kapital, TARAKI, and Katha, applications built with PHP, React, Node.js, Electron, and MySQL.',
   },
   kapital: {
     path: '/projects/kapital',
@@ -38,6 +38,12 @@ export const pageMeta = {
     description:
       'How the TARAKI website, a React, Node.js, and MySQL platform for an innovation consortium, was built: Jester Perez’s role, its features, and status.',
   },
+  katha: {
+    path: '/projects/katha',
+    title: 'Katha | Project Case Study — Jester Perez',
+    description:
+      'How Katha, a local-first Windows project organizer built with Electron, React, TypeScript, and SQLite, works: its architecture, features, and status.',
+  },
   notFound: {
     path: '/404',
     title: 'Page not found — Jester Perez',
@@ -48,7 +54,7 @@ export const pageMeta = {
 export type PageKey = keyof typeof pageMeta
 
 /** Pages that should be listed in the sitemap and indexed by search engines. */
-export const indexedPages: PageKey[] = ['home', 'kapital', 'taraki']
+export const indexedPages: PageKey[] = ['home', 'kapital', 'taraki', 'katha']
 
 /** Social preview image (1200×630), relative to the site root. */
 export const OG_IMAGE_PATH = '/og-image.png'

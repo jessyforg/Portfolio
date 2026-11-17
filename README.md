@@ -121,6 +121,7 @@ React Router (`createBrowserRouter`) with these routes:
 | `/`                 | Home               |
 | `/projects/kapital` | Kapital case study |
 | `/projects/taraki`  | TARAKI case study  |
+| `/projects/katha`   | Katha case study   |
 | anything else       | Page not found     |
 
 Nav items link to home-page sections (`/#work`, `/#about`, `/#contact`). After each navigation, focus moves to the new section or `<main>` so keyboard and screen-reader users land on the new content.
@@ -131,7 +132,7 @@ Hosted on **Vercel** (free Hobby plan) at **https://jesperez.vercel.app**.
 
 - **How it deploys:** Vercel's GitHub integration builds and deploys every push to `main`. Pushes to other branches get preview URLs. Settings live in `vercel.json` (framework Vite, output `dist`, clean URLs, no trailing slash), so the Vercel dashboard needs no manual configuration.
 - **Quality gate:** `.github/workflows/ci.yml` runs type checking, linting, formatting, and the build on every push and pull request. It does not deploy.
-- **Per-page HTML:** after `vite build`, `scripts/prerender.ts` writes `dist/index.html`, `dist/projects/kapital.html`, `dist/projects/taraki.html`, and `dist/404.html`, each with its own title, description, canonical URL, and Open Graph tags, plus `dist/sitemap.xml`. Page metadata lives in `src/content/pageMeta.ts`.
+- **Per-page HTML:** after `vite build`, `scripts/prerender.ts` writes `dist/index.html`, `dist/projects/kapital.html`, `dist/projects/taraki.html`, `dist/projects/katha.html`, and `dist/404.html`, each with its own title, description, canonical URL, and Open Graph tags, plus `dist/sitemap.xml`. Page metadata lives in `src/content/pageMeta.ts`.
 - **Routing on Vercel:** real files mean direct visits and refreshes return 200 without a catch-all rewrite. Unknown paths return a real 404 status with the site's "Page not found" page. `/projects/kapital/` and `/projects/kapital.html` redirect to `/projects/kapital`.
 
 ### Changing the domain

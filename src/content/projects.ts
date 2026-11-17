@@ -7,6 +7,16 @@ import type { ProjectSummary } from '../types/project'
  */
 export const projects: ProjectSummary[] = [
   {
+    slug: 'katha',
+    name: 'Katha',
+    tagline: 'Local-first desktop project organizer',
+    summary:
+      'A free Windows desktop app for organizing projects, tasks, notes, and deadlines. Everything stays on the computer: no account, subscription, or internet connection.',
+    role: 'Solo developer',
+    technologies: ['Electron', 'React', 'TypeScript', 'SQLite'],
+    status: 'Version 0.9.0; not yet publicly released',
+  },
+  {
     slug: 'kapital',
     name: 'Kapital',
     tagline: 'Startup networking platform',

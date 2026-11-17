@@ -12,6 +12,7 @@ export const router = createBrowserRouter(
         { path: '/', element: <HomePage /> },
         { path: '/projects/kapital', element: <CaseStudyPage slug="kapital" /> },
         { path: '/projects/taraki', element: <CaseStudyPage slug="taraki" /> },
+        { path: '/projects/katha', element: <CaseStudyPage slug="katha" /> },
         { path: '*', element: <NotFoundPage /> },
       ],
     },

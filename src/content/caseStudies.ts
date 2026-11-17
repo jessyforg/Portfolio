@@ -9,6 +9,8 @@ import type { CaseStudy } from '../types/project'
  *     TARAKI:  C:\xampp\htdocs\Taraki(2025)\KapitalxTaraki (commit bef6faf + local changes)
  * - TARAKI is limited to general, publicly appropriate details (no internal
  *   documents, API details, credentials, or stakeholder information).
+ *     Katha:   E:\Projects\Project-Organizer (version 0.9.0, inspected 2026-11-17)
+ * - Katha is a solo project, so its contributions describe the whole app.
  * - Repository links are intentionally omitted at Jester's request.
  */
 
@@ -253,6 +255,129 @@ export const caseStudies: CaseStudy[] = [
     limitations: [
       'No public demo is available.',
       'Source code and internal project documents are not shared, in line with the project’s publication restrictions.',
+    ],
+  },
+  {
+    slug: 'katha',
+    overview:
+      'A free, local-first Windows desktop app for organizing projects, tasks, notes, and deadlines. All data stays on the computer: there is no account, subscription, or internet connection, and the app never goes online. I designed and built it on my own.',
+    purpose: [
+      'Most project tools keep your work on someone else’s server and need an account and a connection. Katha keeps everything in local files on your own computer and still gives you projects, tasks, notes, a board, and a calendar in one place.',
+      'Because there is no server to fall back on, the app itself has to protect the data: against crashes, bad imports, failed upgrades, and accidental deletion.',
+    ],
+    roleContext:
+      'Solo project, started in October 2026. I wrote the requirements, the architecture decision records, the code, and the tests.',
+    contributions: [
+      'Designed a three-layer Electron architecture in which the interface has no access to Node.js or the file system and talks to the main process only through a typed, validated bridge.',
+      'Built the data layer on SQLite, with one database file per profile, forward-only migrations, verified snapshots, and password-encrypted backups.',
+      'Built the React interface: Today dashboard, task list and table, Kanban board, calendar, a visual Markdown note editor, command palette, and light and dark themes.',
+      'Wrote unit, persistence, component, end-to-end, and accessibility tests, and documented each major design choice in an architecture decision record.',
+      'Packaged the app as a per-user Windows installer that needs no administrator rights.',
+    ],
+    technologyGroups: [
+      { label: 'Desktop', items: ['Electron', 'electron-vite', 'electron-builder'] },
+      { label: 'Interface', items: ['React', 'TypeScript', 'TipTap (note editor)'] },
+      { label: 'Data', items: ['SQLite', 'SQLite3 Multiple Ciphers', 'Zod'] },
+      { label: 'Testing', items: ['Vitest', 'React Testing Library', 'Playwright', 'axe-core'] },
+    ],
+    implementation: [
+      {
+        title: 'An untrusted interface',
+        body: 'The React interface runs in a sandboxed window with context isolation and no Node.js. It can only call a fixed list of named, frozen functions. In the main process, every message has its sender checked and its payload validated against a Zod schema, which rejects unknown fields, before any service runs. The interface never receives or sends a file path.',
+      },
+      {
+        title: 'One database per profile',
+        body: 'Each profile is its own SQLite file, so profiles can’t leak into each other and a damaged file affects only one profile. Business rules such as progress, dates, and sorting are pure functions, and services take their database and clock as parameters, so they run in plain unit tests without Electron.',
+      },
+      {
+        title: 'Upgrades that can’t lose data',
+        body: 'Schema changes are forward-only migrations, each run in a transaction. Before any migration, the app copies the database with SQLite’s backup API and verifies the copy with an integrity check. If a migration fails, nothing changes and the copy remains. A database from a newer version is refused, not rewritten.',
+      },
+      {
+        title: 'Encrypted backups',
+        body: 'Backups are encrypted with a password the user chooses, using the SQLCipher scheme. A backup can be test-restored, or restored as a new profile, without touching existing data. The app also keeps verified daily copies for the last 7 days.',
+      },
+      {
+        title: 'Nothing goes online',
+        body: 'There is no telemetry, analytics, remote content, or update check. A strict Content Security Policy blocks remote sources, fonts and icons are bundled, and links in notes open in the system browser only if they use http, https, or mailto.',
+      },
+    ],
+    features: [
+      {
+        name: 'Local profiles',
+        description: 'Separate profiles, each in its own file, with a 30-day profile trash.',
+        status: 'implemented',
+      },
+      {
+        name: 'Projects and tasks',
+        description:
+          'Folders, tags, custom workflows, and calculated progress; tasks with subtasks, priorities, dates, and dependencies.',
+        status: 'implemented',
+      },
+      {
+        name: 'Views',
+        description:
+          'Today dashboard, filtered task lists, an editable task table, a Kanban board, and a month, week, and day calendar.',
+        status: 'implemented',
+      },
+      {
+        name: 'Notes',
+        description:
+          'Markdown notes edited visually or as Markdown, with slash commands, links, mentions, images, files, and folders.',
+        status: 'implemented',
+      },
+      {
+        name: 'Milestones and custom fields',
+        description:
+          'Milestones with progress and target dates, and per-project fields such as numbers, dates, and choices.',
+        status: 'implemented',
+      },
+      {
+        name: 'Activity log',
+        description: 'A plain-language history of changes on every task and project.',
+        status: 'implemented',
+      },
+      {
+        name: 'Command palette and quick switcher',
+        description: 'Jump to any project, task, or note, or run a command, from the keyboard.',
+        status: 'implemented',
+      },
+      {
+        name: 'Trash and recovery',
+        description: 'Deleted tasks, notes, projects, and profiles can be restored for 30 days.',
+        status: 'implemented',
+      },
+      {
+        name: 'Backups and export',
+        description:
+          'Password-encrypted backups with a test restore, automatic daily copies, and JSON export.',
+        status: 'implemented',
+      },
+      {
+        name: 'Themes',
+        description:
+          'Light, dark, or match Windows, with six primary colors, all checked for readable contrast.',
+        status: 'implemented',
+      },
+    ],
+    screenshots: [],
+    challenges: [
+      {
+        title: 'Recovering without a server',
+        body: 'With no cloud copy, every failure has to be recoverable on the machine itself. The app keeps verified snapshots before upgrades and restores, keeps a damaged profile file next to its replacement instead of deleting it, and offers a trash for every kind of item.',
+      },
+      {
+        title: 'Testing a desktop app end to end',
+        body: 'Playwright can’t drive the packaged app, because its security fuses disable the debugging flags it needs. Critical rules are covered by unit and persistence tests against real SQLite files, a thin set of end-to-end tests runs against the built app, and the packaged installer is smoke-tested from its log file.',
+      },
+    ],
+    statusDetail:
+      'Katha 0.9.0 is complete and packaged as a Windows installer, but it hasn’t been publicly released yet. At this version, 632 unit and component tests and 32 end-to-end tests pass.',
+    limitations: [
+      'The installer is not code-signed, so Windows SmartScreen shows a warning.',
+      'Live data is not encrypted on disk, and profiles can’t be password-protected yet. Backups are encrypted.',
+      'Reminders, recurring tasks, and time tracking are planned for later releases.',
+      'Windows only, and English only.',
     ],
   },
 ]

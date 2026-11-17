@@ -5,6 +5,7 @@
  *   dist/index.html              → /
  *   dist/projects/kapital.html   → /projects/kapital   (Vercel "cleanUrls" drops .html)
  *   dist/projects/taraki.html    → /projects/taraki
+ *   dist/projects/katha.html     → /projects/katha
  *   dist/404.html                → any unknown path, served with a 404 status
  *
  * Every file loads the same React app, which then renders the matching page.
@@ -84,6 +85,7 @@ function write(file: string, html: string) {
 write('index.html', render('home'))
 write('projects/kapital.html', render('kapital'))
 write('projects/taraki.html', render('taraki'))
+write('projects/katha.html', render('katha'))
 write('404.html', render('notFound'))
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>

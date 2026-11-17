@@ -12,7 +12,7 @@ import styles from './CaseStudyPage.module.css'
 import { reveal } from '../../utils/reveal'
 
 interface CaseStudyPageProps {
-  slug: 'kapital' | 'taraki'
+  slug: 'kapital' | 'taraki' | 'katha'
 }
 
 /** Shared template for every project case study. Content comes from content/projects.ts and content/caseStudies.ts. */
