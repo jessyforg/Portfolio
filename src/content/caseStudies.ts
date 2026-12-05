@@ -360,7 +360,52 @@ export const caseStudies: CaseStudy[] = [
         status: 'implemented',
       },
     ],
-    screenshots: [],
+    // Screenshots are 1440×900, so the "-1600" files are the full-size originals (not upscaled).
+    screenshots: [
+      {
+        basePath: 'assets/projects/katha/katha-today',
+        width: 1440,
+        height: 900,
+        alt: 'Katha’s Today screen in the light theme, listing overdue tasks, tasks due today, and tasks for the next 7 days, with milestones, active projects with progress bars, and recently completed tasks on the right.',
+        caption:
+          'Today: overdue and upcoming tasks, milestones, and project progress in one place.',
+      },
+      {
+        basePath: 'assets/projects/katha/katha-project',
+        width: 1440,
+        height: 900,
+        alt: 'A project page for “Website redesign” with a cover banner, dates, a progress bar showing 3 of 11 tasks done, two milestones with their own progress, and task filters.',
+        caption: 'A project page with calculated progress and milestones.',
+      },
+      {
+        basePath: 'assets/projects/katha/katha-board',
+        width: 1440,
+        height: 900,
+        alt: 'Kanban board in the dark theme with To do, In progress, Done, and Cancelled columns. Each card shows its priority, due date, milestone, and a Move button.',
+        caption: 'Kanban board in the dark theme. The Move button moves a card from the keyboard.',
+      },
+      {
+        basePath: 'assets/projects/katha/katha-table',
+        width: 1440,
+        height: 900,
+        alt: 'Task table with Title, Status, Priority, Due date, Milestone, Tags, and Effort columns, with Group by, Field filter, and Columns controls above it.',
+        caption: 'Task table with grouping, a custom-field filter, and keyboard editing.',
+      },
+      {
+        basePath: 'assets/projects/katha/katha-note',
+        width: 1440,
+        height: 900,
+        alt: 'The “Redesign brief” note in the visual editor, with a formatting toolbar, a Goals list, a green tip callout, and a checklist.',
+        caption: 'A note in the visual editor. The same note can be edited as Markdown.',
+      },
+      {
+        basePath: 'assets/projects/katha/katha-calendar',
+        width: 1440,
+        height: 900,
+        alt: 'Month calendar for November 2026 in the dark theme, showing tasks on their due dates and milestones with flag icons, and a banner saying one open task is overdue.',
+        caption: 'Calendar of due dates and milestones, by month, week, or day.',
+      },
+    ],
     challenges: [
       {
         title: 'Recovering without a server',
