@@ -15,6 +15,18 @@ export const projects: ProjectSummary[] = [
     role: 'Solo developer',
     technologies: ['Electron', 'React', 'TypeScript', 'SQLite'],
     status: 'Version 0.9.0; not yet publicly released',
+    repoUrl: 'https://github.com/jessyforg/Project-Organizer',
+  },
+  {
+    slug: 'galaw',
+    name: 'Galaw',
+    tagline: 'Offline-first fitness tracker',
+    summary:
+      'A mobile app for planning workouts, logging them, and seeing progress across strength, cardio, HIIT, mobility, and sports. It works fully offline, with no account or backend.',
+    role: 'Solo developer',
+    technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+    status: 'Runs on my Android phone; not publicly released',
+    repoUrl: 'https://github.com/jessyforg/Fitness',
   },
   {
     slug: 'kapital',

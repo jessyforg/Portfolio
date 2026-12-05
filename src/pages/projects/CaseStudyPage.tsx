@@ -12,7 +12,7 @@ import styles from './CaseStudyPage.module.css'
 import { reveal } from '../../utils/reveal'
 
 interface CaseStudyPageProps {
-  slug: 'kapital' | 'taraki' | 'katha'
+  slug: 'katha' | 'galaw' | 'kapital' | 'taraki'
 }
 
 /** Shared template for every project case study. Content comes from content/projects.ts and content/caseStudies.ts. */
@@ -130,10 +130,16 @@ export function CaseStudyPage({ slug }: CaseStudyPageProps) {
         </ProjectSection>
 
         <ProjectSection id="links" title="Links">
-          <p>
-            The source code for this project isn’t linked here. You can find my other work on{' '}
-            <a href={contactLinks.github.href}>GitHub</a>.
-          </p>
+          {project.repoUrl ? (
+            <p>
+              <a href={project.repoUrl}>View the source code on GitHub</a>.
+            </p>
+          ) : (
+            <p>
+              The source code for this project isn’t linked here. You can find my other work on{' '}
+              <a href={contactLinks.github.href}>GitHub</a>.
+            </p>
+          )}
         </ProjectSection>
 
         <nav aria-label="More projects" className={styles.more}>

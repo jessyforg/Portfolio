@@ -9,7 +9,7 @@ export function FeaturedProjectsSection() {
     <Section
       id="work"
       title="Featured projects"
-      intro="A desktop app I built on my own, and two full-stack web applications I worked on as team lead. Each case study covers my role, the technical decisions, and the project’s current status."
+      intro="A desktop app and a mobile app I built on my own, and two full-stack web applications I worked on as team lead. Each case study covers my role, the technical decisions, and the project’s current status."
     >
       <ul role="list" className={styles.list}>
         {projects.map((project, index) => (

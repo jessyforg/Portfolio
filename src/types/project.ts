@@ -11,6 +11,8 @@ export interface ProjectSummary {
   technologies: string[]
   /** Plain-language deployment status. Shown as text, never by color alone. */
   status: string
+  /** Public source repository. Omit to show "source isn't linked" on the case study. */
+  repoUrl?: string
 }
 
 /**

@@ -9,9 +9,11 @@ import type { CaseStudy } from '../types/project'
  *     TARAKI:  C:\xampp\htdocs\Taraki(2025)\KapitalxTaraki (commit bef6faf + local changes)
  * - TARAKI is limited to general, publicly appropriate details (no internal
  *   documents, API details, credentials, or stakeholder information).
- *     Katha:   E:\Projects\Project-Organizer (version 0.9.0, inspected 2026-11-17)
- * - Katha is a solo project, so its contributions describe the whole app.
- * - Repository links are intentionally omitted at Jester's request.
+ * - Katha (E:\Projects\Project-Organizer, version 0.9.0, inspected 2026-11-17) and
+ *   Galaw (E:\Projects\Fitness, inspected 2026-12-05) are solo projects, so their
+ *   contributions describe the whole app. Their test counts come from running the suites.
+ * - Kapital and TARAKI repository links are intentionally omitted at Jester's request;
+ *   Katha and Galaw link to their public repositories (ProjectSummary.repoUrl).
  */
 
 export const caseStudies: CaseStudy[] = [
@@ -423,6 +425,126 @@ export const caseStudies: CaseStudy[] = [
       'Live data is not encrypted on disk, and profiles can’t be password-protected yet. Backups are encrypted.',
       'Reminders, recurring tasks, and time tracking are planned for later releases.',
       'Windows only, and English only.',
+    ],
+  },
+  {
+    slug: 'galaw',
+    overview:
+      'An offline-first fitness app for Android and iOS. It lets people plan workouts, log them quickly, and see how they are progressing, across strength training, bodyweight, cardio, HIIT, mobility, and sports. There is no account or backend: everything is stored on the phone. I designed and built it on my own. Its name is the Filipino word for “movement”.',
+    purpose: [
+      'Galaw follows one loop: plan, perform, track, analyze, improve. Most trackers focus on gym training alone. Galaw covers several kinds of training in one app, and aims for fast logging and analytics that mean something without burying the user in numbers.',
+      'Because the data lives only on the phone, accurate tracking and reliable storage come first. A workout interrupted by a closed app has to come back exactly as it was.',
+    ],
+    roleContext:
+      'Solo project, started in November 2026. I wrote the requirements, the architecture and database design, the code, and the tests, and I test it on my own Android phone.',
+    contributions: [
+      'Designed a layered architecture: routes, then feature screens and hooks, then repositories (the only code that runs SQL), then pure domain logic with no React or database imports.',
+      'Designed the SQLite schema and 11 forward-only migrations, including the seeded exercise catalogue and ten built-in programs.',
+      'Built trackers for five kinds of activity, a routine builder, scheduling, history, personal records, analytics, goals, progress photos, and backup and restore.',
+      'Wrote over 1,100 automated tests, including whole-journey workflows, an accessibility audit, and a performance check on five years of generated data.',
+      'Built and signed a release APK and installed it on my phone, with updates that keep existing data.',
+    ],
+    technologyGroups: [
+      { label: 'Mobile', items: ['React Native', 'Expo', 'Expo Router', 'TypeScript'] },
+      { label: 'Data and state', items: ['Expo SQLite', 'Zustand'] },
+      {
+        label: 'Interface',
+        items: ['react-native-gifted-charts', 'Lucide icons', 'Expo Notifications'],
+      },
+      { label: 'Testing', items: ['Jest', 'React Native Testing Library'] },
+    ],
+    implementation: [
+      {
+        title: 'One session model for every activity',
+        body: 'Every workout is a session with an activity type, and each category declares a tracking mode: strength, cardio, interval, mobility, or general. Shared fields stay in one sessions table, and each mode keeps its own typed detail table. Common queries stay simple, each activity keeps validated columns, and a new category needs little new code.',
+      },
+      {
+        title: 'Hand-written SQL that runs in tests',
+        body: 'Repositories run hand-written SQL through a small driver interface. In tests, the same interface runs on Node’s built-in SQLite, so repository tests execute the real migrations and queries instead of mocks.',
+      },
+      {
+        title: 'Exact numbers',
+        body: 'Weights are stored in grams and distances in meters, then converted to kg or lb and km or mi only for display, so switching units never loses precision. Volume excludes warm-up and unfinished sets, and records are recomputed when a past session is edited or discarded.',
+      },
+      {
+        title: 'Backups that survive upgrades',
+        body: 'A backup from an older version is restored by rebuilding the database at that version, loading its rows, and then running the newer migrations, all in one transaction. Without this, every new migration would have made earlier backups unusable.',
+      },
+      {
+        title: 'Fast on years of data',
+        body: 'A performance test generates five years of training, about 1,180 sessions and 18,000 sets. Adding one index took the first page of history from 44 ms to 1 ms, and an exercise’s history from 59 ms to 3 ms.',
+      },
+    ],
+    features: [
+      {
+        name: 'Workout tracking',
+        description:
+          'Strength and bodyweight, running and cycling, HIIT and circuits, yoga and mobility, and sports with custom metrics.',
+        status: 'implemented',
+      },
+      {
+        name: 'Fast set logging',
+        description:
+          'A set table with last time’s values, warm-up sets, supersets, a plate calculator, and a rest timer with an alert.',
+        status: 'implemented',
+      },
+      {
+        name: 'Exercise library',
+        description:
+          'Searchable exercises with drawings and muscle and equipment filters, plus custom exercises.',
+        status: 'implemented',
+      },
+      {
+        name: 'Programs and routines',
+        description:
+          'Built-in programs to adopt and adapt, a routine builder with target weights, and scheduling.',
+        status: 'implemented',
+      },
+      {
+        name: 'History and records',
+        description: 'History with a calendar, search, and filters, and personal records.',
+        status: 'implemented',
+      },
+      {
+        name: 'Insights',
+        description:
+          'Strength, cardio, and consistency charts, sets per muscle group, a muscle heatmap, and a monthly report.',
+        status: 'implemented',
+      },
+      {
+        name: 'Goals and body tracking',
+        description: 'Goals with progress, body measurements, and progress photos to compare.',
+        status: 'implemented',
+      },
+      {
+        name: 'Your data',
+        description: 'Backup, restore, and CSV export, with a separate backup for photos.',
+        status: 'implemented',
+      },
+      {
+        name: 'Themes',
+        description: 'Light, dark, or match the system, with both palettes tested for contrast.',
+        status: 'implemented',
+      },
+    ],
+    screenshots: [],
+    challenges: [
+      {
+        title: 'Not losing a workout',
+        body: 'A phone can close the app in the middle of a session. Only one session can be active at a time, every set is saved as it is entered, and tests check that a half-finished session comes back exactly after a simulated restart. Number fields also save when the screen closes before they lose focus, which fixed a real data-loss bug.',
+      },
+      {
+        title: 'Keeping the screen and timers honest',
+        body: 'Android pauses JavaScript timers when the screen sleeps. The interval timer keeps the screen on while it runs, and the rest timer schedules a local notification for when rest ends, so the alert still arrives when the phone is locked.',
+      },
+    ],
+    statusDetail:
+      'Galaw runs as a signed release build on my Android phone. It is not published to an app store. At the time of writing, all 1,158 automated tests pass.',
+    limitations: [
+      'Not yet on the Google Play Store or the App Store.',
+      'Tested on Android only. The code is cross-platform, but iOS hasn’t been built or checked.',
+      'Several recent features are covered by automated tests but haven’t been checked on the phone yet.',
+      'Data stays on the phone, with no cloud sync. Backups are files you save yourself.',
     ],
   },
 ]
