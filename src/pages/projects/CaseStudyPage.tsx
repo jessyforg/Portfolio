@@ -132,7 +132,10 @@ export function CaseStudyPage({ slug }: CaseStudyPageProps) {
         <ProjectSection id="links" title="Links">
           {project.repoUrl ? (
             <p>
-              <a href={project.repoUrl}>View the source code on GitHub</a>.
+              <a href={project.repoUrl} className={styles.repoLink}>
+                View the source code on GitHub
+              </a>
+              .
             </p>
           ) : (
             <p>
