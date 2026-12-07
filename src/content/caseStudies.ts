@@ -527,7 +527,72 @@ export const caseStudies: CaseStudy[] = [
         status: 'implemented',
       },
     ],
-    screenshots: [],
+    screenshots: [
+      {
+        basePath: 'assets/projects/galaw/galaw-home',
+        width: 960,
+        height: 2133,
+        alt: 'Galaw home screen in the dark theme: a Monday-to-Sunday week strip with Monday filled, totals for sessions this week and month, active time and day streak, and three goals with progress bars.',
+        caption:
+          'Home: the week at a glance and live goal progress. Screenshots are from the release build on an Android emulator, with a year of sample training history loaded through the app’s own restore.',
+      },
+      {
+        basePath: 'assets/projects/galaw/galaw-live-workout',
+        width: 960,
+        height: 2133,
+        alt: 'A live weight-training session with a running rest timer, +30 s and Skip buttons, the session volume, and a bench press set table showing the previous values beside the weight and reps for each set.',
+        caption: 'Logging sets, with last time’s values and a rest timer.',
+      },
+      {
+        basePath: 'assets/projects/galaw/galaw-plates-warmup',
+        width: 960,
+        height: 2133,
+        alt: 'Plates and warm-up sheet for the bench press: an 82.5 kg working weight drawn as plates on one side of the bar, and three suggested warm-up sets at 40, 60, and 80 percent.',
+        caption: 'Plate calculator and suggested warm-up sets.',
+      },
+      {
+        basePath: 'assets/projects/galaw/galaw-exercise-picker',
+        width: 960,
+        height: 2133,
+        alt: 'Add exercise screen filtered to barbell exercises, each row with a drawing and its muscles, three exercises ticked in order, and an Add 3 exercises button.',
+        caption: 'Picking several exercises at once, with muscle and equipment filters.',
+      },
+      {
+        basePath: 'assets/projects/galaw/galaw-plans',
+        width: 960,
+        height: 2133,
+        alt: 'Plans screen with an active Beginner Full Body program listing its next scheduled sessions, and filters for level, days a week, and equipment.',
+        caption: 'Built-in programs, scheduled once adopted.',
+      },
+      {
+        basePath: 'assets/projects/galaw/galaw-muscle-heatmap',
+        width: 960,
+        height: 2133,
+        alt: 'Sets per muscle group for this week: front and back body figures with trained muscles shaded, and bars for chest, biceps, glutes, quadriceps, and triceps.',
+        caption: 'Muscle heatmap with set counts per muscle group.',
+      },
+      {
+        basePath: 'assets/projects/galaw/galaw-monthly-report',
+        width: 960,
+        height: 2133,
+        alt: 'Monthly report for December 2026 with sessions, active time, active days, weight lifted, and distance compared with November, followed by a list of the month’s records.',
+        caption: 'Monthly report: totals against last month and the month’s records.',
+      },
+      {
+        basePath: 'assets/projects/galaw/galaw-exercise-detail',
+        width: 960,
+        height: 2133,
+        alt: 'Barbell bench press detail screen with three exercise drawings, personal records for estimated 1-rep max, best set volume, and heaviest weight, and a list of recent sessions.',
+        caption: 'Exercise detail: personal records and recent sessions.',
+      },
+      {
+        basePath: 'assets/projects/galaw/galaw-light-theme',
+        width: 960,
+        height: 2133,
+        alt: 'The Galaw home screen in the light theme.',
+        caption: 'Light theme. Both palettes are tested for contrast.',
+      },
+    ],
     challenges: [
       {
         title: 'Not losing a workout',

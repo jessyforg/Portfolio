@@ -91,6 +91,7 @@ eslint.config.js        Lint rules
 - Do not show the phone number or home address on site pages. The resume PDF includes the phone number by Jester's choice; the home address must never be published.
 - **Updating the resume:** export from Word, then replace `public/assets/resume/jester-perez-resume.pdf` (same filename). Check the PDF's Author property says Jester Perez, not the Word template author.
 - Asset filenames are lowercase with hyphens (e.g. `kapital-landing-960.webp`). Images are WebP with metadata stripped, and are referenced through `assetUrl()`.
+- Screenshot sizes: desktop screenshots come in `-960` and `-1600` widths. Phone screenshots (taller than wide, e.g. Galaw) come in `-480` and `-960` widths and are shown in a narrow lead column and a 2/3/4-column grid; `ProjectScreenshot` picks the file set from the image's width and height.
 - Project summaries in `content/projects.ts` are shared by the home-page cards and the case-study pages. Case-study detail lives in `content/caseStudies.ts` and is rendered by one template, `pages/projects/CaseStudyPage.tsx`.
 - Case-study claims were verified against the source code (see the comment at the top of `caseStudies.ts`). Katha and Galaw link to their public GitHub repositories (`repoUrl` in `projects.ts`); Kapital and TARAKI repositories are intentionally not linked.
 

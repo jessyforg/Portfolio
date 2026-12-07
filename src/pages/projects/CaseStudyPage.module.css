@@ -66,6 +66,37 @@
   padding-bottom: var(--space-12);
 }
 
+/* Phone screenshots: one phone-width column instead of the full content width. */
+.leadPhone {
+  max-width: 320px;
+}
+
+/* Desktop screenshots stack at full width (same rhythm as the section body). */
+.screenshotList {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Phone screenshots: 2, 3, then 4 per row. Keep in step with `sizes` in ProjectScreenshot. */
+.phoneGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .phoneGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .phoneGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 .techGroups {
   display: grid;
   gap: var(--space-4);

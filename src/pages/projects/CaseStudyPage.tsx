@@ -20,6 +20,9 @@ export function CaseStudyPage({ slug }: CaseStudyPageProps) {
   const project = getProject(slug)
   const study = getCaseStudy(slug)
   const [leadScreenshot, ...moreScreenshots] = study.screenshots
+  // Phone screenshots (taller than wide) get a narrow lead and a multi-column grid.
+  const phoneShots =
+    study.screenshots.length > 0 && study.screenshots.every((s) => s.height > s.width)
   const otherProjects = projects.filter((p) => p.slug !== slug)
 
   return (
@@ -57,7 +60,11 @@ export function CaseStudyPage({ slug }: CaseStudyPageProps) {
         </header>
 
         {leadScreenshot && (
-          <div className={styles.leadScreenshot}>
+          <div
+            className={
+              phoneShots ? `${styles.leadScreenshot} ${styles.leadPhone}` : styles.leadScreenshot
+            }
+          >
             <ProjectScreenshot screenshot={leadScreenshot} priority />
           </div>
         )}
@@ -105,9 +112,11 @@ export function CaseStudyPage({ slug }: CaseStudyPageProps) {
 
         {moreScreenshots.length > 0 && (
           <ProjectSection id="screenshots" title="Screenshots" wide>
-            {moreScreenshots.map((screenshot) => (
-              <ProjectScreenshot key={screenshot.basePath} screenshot={screenshot} />
-            ))}
+            <div className={phoneShots ? styles.phoneGrid : styles.screenshotList}>
+              {moreScreenshots.map((screenshot) => (
+                <ProjectScreenshot key={screenshot.basePath} screenshot={screenshot} />
+              ))}
+            </div>
           </ProjectSection>
         )}
 
