@@ -9,12 +9,11 @@ import type { CaseStudy } from '../types/project'
  *     TARAKI:  C:\xampp\htdocs\Taraki(2025)\KapitalxTaraki (commit bef6faf + local changes)
  * - TARAKI is limited to general, publicly appropriate details (no internal
  *   documents, API details, credentials, or stakeholder information).
- * - Katha (E:\Projects\Project-Organizer, version 0.9.0, inspected 2026-11-17) and
+ * - Katha (E:\Projects\Project-Organizer, version 1.0.1, re-inspected 2026-12-12) and
  *   Galaw (E:\Projects\Fitness, inspected 2026-12-05) are solo projects, so their
  *   contributions describe the whole app. Their test counts come from running the suites.
- * - Katha's release status and limitations were updated on 2026-12-12 from its GitHub releases
- *   (v1.0.0 on 2026-12-05, v1.0.1 on 2026-12-12), its website's changelog and FAQ, and the v1.0.1
- *   installer's signature (not signed). Features and test counts still describe version 0.9.0.
+ * - Katha's release status also comes from its GitHub releases (v1.0.0 on 2026-12-05, v1.0.1 on
+ *   2026-12-12), and the installer's signature was checked (not signed). Its screenshots show 0.9.0.
  * - Kapital and TARAKI repository links are intentionally omitted at Jester's request;
  *   Katha and Galaw link to their public repositories (ProjectSummary.repoUrl).
  */
@@ -267,17 +266,18 @@ export const caseStudies: CaseStudy[] = [
     overview:
       'A free, local-first Windows desktop app for organizing projects, tasks, notes, and deadlines. All data stays on the computer: there is no account, subscription, or internet connection, and the app never goes online. I designed and built it on my own.',
     purpose: [
-      'Most project tools keep your work on someone else’s server and need an account and a connection. Katha keeps everything in local files on your own computer and still gives you projects, tasks, notes, a board, and a calendar in one place.',
+      'Most project tools keep your work on someone else’s server and need an account and a connection. Katha keeps everything in local files on your own computer and still gives you projects, tasks, notes, a board, a calendar, and reminders in one place.',
       'Because there is no server to fall back on, the app itself has to protect the data: against crashes, bad imports, failed upgrades, and accidental deletion.',
     ],
     roleContext:
-      'Solo project, started in October 2026. I wrote the requirements, the architecture decision records, the code, and the tests.',
+      'Solo project, started in October 2026 and first released in December 2026. I wrote the requirements, 31 architecture decision records, the code, and the tests.',
     contributions: [
       'Designed a three-layer Electron architecture in which the interface has no access to Node.js or the file system and talks to the main process only through a typed, validated bridge.',
       'Built the data layer on SQLite, with one database file per profile, forward-only migrations, verified snapshots, and password-encrypted backups.',
       'Built the React interface: Today dashboard, task list and table, Kanban board, calendar, a visual Markdown note editor, command palette, and light and dark themes.',
+      'Added recurring tasks, and reminders that arrive as Windows notifications even with the window closed, through a tray icon.',
       'Wrote unit, persistence, component, end-to-end, and accessibility tests, and documented each major design choice in an architecture decision record.',
-      'Packaged the app as a per-user Windows installer that needs no administrator rights.',
+      'Packaged the app as a per-user Windows installer that needs no administrator rights, and published it with release notes on GitHub and its own website.',
     ],
     technologyGroups: [
       { label: 'Desktop', items: ['Electron', 'electron-vite', 'electron-builder'] },
@@ -300,11 +300,19 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: 'Encrypted backups',
-        body: 'Backups are encrypted with a password the user chooses, using the SQLCipher scheme. A backup can be test-restored, or restored as a new profile, without touching existing data. The app also keeps verified daily copies for the last 7 days.',
+        body: 'Backups can be encrypted with a password the user chooses, using the SQLCipher scheme; a backup without one needs a confirmation. A backup can be test-restored, or restored as a new profile, without touching existing data. The app also keeps verified daily copies for the last 7 days.',
       },
       {
         title: 'Nothing goes online',
         body: 'There is no telemetry, analytics, remote content, or update check. A strict Content Security Policy blocks remote sources, fonts and icons are bundled, and links in notes open in the system browser only if they use http, https, or mailto.',
+      },
+      {
+        title: 'Recurring tasks that never repeat a date',
+        body: 'Each occurrence of a recurring task is a real task with its own status and history. Every date a series has made or skipped is recorded, and a unique index on the series and date means the same occurrence can’t be created twice, even after a restart or after an occurrence is deleted for good.',
+      },
+      {
+        title: 'Reminders that fire once',
+        body: 'Each reminder stores the time zone it was set in and its next firing time, recomputed when the task’s dates change. A scheduler in the main process checks every 30 seconds and when the computer wakes. A reminder counts as fired only once Windows shows it, and reminders missed while the app was closed arrive as one summary instead of a burst.',
       },
     ],
     features: [
@@ -343,6 +351,24 @@ export const caseStudies: CaseStudy[] = [
         status: 'implemented',
       },
       {
+        name: 'Recurring tasks',
+        description:
+          'Daily, weekly, monthly, or yearly repeats, on a schedule or after completion. Each occurrence can be skipped or moved.',
+        status: 'implemented',
+      },
+      {
+        name: 'Reminders and notifications',
+        description:
+          'Up to five reminders per task, Windows notifications, a notification center, and a tray icon so reminders still arrive when the window is closed.',
+        status: 'implemented',
+      },
+      {
+        name: 'Project templates',
+        description:
+          'Three built-in templates, and your own templates to save, import, and export.',
+        status: 'implemented',
+      },
+      {
         name: 'Command palette and quick switcher',
         description: 'Jump to any project, task, or note, or run a command, from the keyboard.',
         status: 'implemented',
@@ -355,13 +381,19 @@ export const caseStudies: CaseStudy[] = [
       {
         name: 'Backups and export',
         description:
-          'Password-encrypted backups with a test restore, automatic daily copies, and JSON export.',
+          'Backups with optional password encryption and a test restore, automatic daily copies kept for 7 days, and JSON export.',
         status: 'implemented',
       },
       {
         name: 'Themes',
         description:
           'Light, dark, or match Windows, with six primary colors, all checked for readable contrast.',
+        status: 'implemented',
+      },
+      {
+        name: 'Personalization',
+        description:
+          'Switch features on or off per profile, reorder the Today screen, change text size and density, and rebind keyboard shortcuts.',
         status: 'implemented',
       },
     ],
@@ -373,7 +405,7 @@ export const caseStudies: CaseStudy[] = [
         height: 900,
         alt: 'Katha’s Today screen in the light theme, listing overdue tasks, tasks due today, and tasks for the next 7 days, with milestones, active projects with progress bars, and recently completed tasks on the right.',
         caption:
-          'Today: overdue and upcoming tasks, milestones, and project progress in one place.',
+          'Today: overdue and upcoming tasks, milestones, and project progress in one place. Screenshots show version 0.9.0; version 1.0 refreshed the visual style.',
       },
       {
         basePath: 'assets/projects/katha/katha-project',
@@ -422,11 +454,11 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     statusDetail:
-      'Katha is publicly released. Version 1.0.1 (December 2026) is a free Windows installer, available from its website and GitHub Releases. Version 1.0 added reminders and recurring tasks. When I inspected the code at version 0.9.0, 632 unit and component tests and 32 end-to-end tests passed.',
+      'Katha is publicly released as a free Windows installer, from its website and GitHub Releases. Version 1.0.0 was the first public release, on 5 December 2026, and 1.0.1 followed with reminder fixes. At version 1.0.1, all 842 unit and component tests and 43 end-to-end tests pass.',
     limitations: [
       'The installer is not code-signed, so Windows SmartScreen shows a warning.',
       'Live data is not encrypted on disk. Backups are encrypted only when you give them a password.',
-      'Time tracking is planned for a later release.',
+      'Task comments and time tracking are planned for later releases. Files can be attached to notes but not yet to tasks.',
       'Windows only (Windows 10 or 11, 64-bit), and English only.',
     ],
   },
