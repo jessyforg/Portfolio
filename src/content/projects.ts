@@ -14,8 +14,9 @@ export const projects: ProjectSummary[] = [
       'A free Windows desktop app for organizing projects, tasks, notes, and deadlines. Everything stays on the computer: no account, subscription, or internet connection.',
     role: 'Solo developer',
     technologies: ['Electron', 'React', 'TypeScript', 'SQLite'],
-    status: 'Version 0.9.0; not yet publicly released',
+    status: 'Version 1.0.1; free download for Windows',
     repoUrl: 'https://github.com/jessyforg/Project-Organizer',
+    websiteUrl: 'https://katha-kappa.vercel.app/',
   },
   {
     slug: 'galaw',

@@ -93,7 +93,7 @@ eslint.config.js        Lint rules
 - Asset filenames are lowercase with hyphens (e.g. `kapital-landing-960.webp`). Images are WebP with metadata stripped, and are referenced through `assetUrl()`.
 - Screenshot sizes: desktop screenshots come in `-960` and `-1600` widths. Phone screenshots (taller than wide, e.g. Galaw) come in `-480` and `-960` widths and are shown in a narrow lead column and a 2/3/4-column grid; `ProjectScreenshot` picks the file set from the image's width and height.
 - Project summaries in `content/projects.ts` are shared by the home-page cards and the case-study pages. Case-study detail lives in `content/caseStudies.ts` and is rendered by one template, `pages/projects/CaseStudyPage.tsx`.
-- Case-study claims were verified against the source code (see the comment at the top of `caseStudies.ts`). Katha and Galaw link to their public GitHub repositories (`repoUrl` in `projects.ts`); Kapital and TARAKI repositories are intentionally not linked.
+- Case-study claims were verified against the source code (see the comment at the top of `caseStudies.ts`). Katha and Galaw link to their public GitHub repositories (`repoUrl` in `projects.ts`); Kapital and TARAKI repositories are intentionally not linked. A project with a public site sets `websiteUrl` (Katha), which adds a website link to its home card and case study.
 
 ## Quality checks
 

@@ -17,15 +17,18 @@ interface ProjectCardProps {
  */
 export function ProjectCard({ project }: ProjectCardProps) {
   const thumbnail = getCaseStudy(project.slug).screenshots[0]
+  // Phone screenshots (taller than wide) have 480/960px files; desktop ones 960/1600px.
+  const portrait = thumbnail ? thumbnail.height > thumbnail.width : false
+  const thumbWidth = portrait ? 480 : 960
 
   return (
     <article className={styles.card}>
       {thumbnail && (
         <img
-          className={styles.thumbnail}
-          src={assetUrl(`${thumbnail.basePath}-960.webp`)}
-          width={960}
-          height={Math.round((960 * thumbnail.height) / thumbnail.width)}
+          className={portrait ? `${styles.thumbnail} ${styles.portrait}` : styles.thumbnail}
+          src={assetUrl(`${thumbnail.basePath}-${String(thumbWidth)}.webp`)}
+          width={thumbWidth}
+          height={Math.round((thumbWidth * thumbnail.height) / thumbnail.width)}
           alt={`Screenshot of ${project.name}`}
           loading="lazy"
           decoding="async"
@@ -50,9 +53,16 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         <TechTagList label={`Technologies used in ${project.name}`} items={project.technologies} />
 
-        <Link to={projectPath(project)} className={styles.link} viewTransition>
-          Read the {project.name} case study
-        </Link>
+        <div className={styles.links}>
+          <Link to={projectPath(project)} className={styles.link} viewTransition>
+            Read the {project.name} case study
+          </Link>
+          {project.websiteUrl && (
+            <a href={project.websiteUrl} className={styles.external}>
+              Visit the {project.name} website
+            </a>
+          )}
+        </div>
       </div>
     </article>
   )

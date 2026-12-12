@@ -13,6 +13,8 @@ export interface ProjectSummary {
   status: string
   /** Public source repository. Omit to show "source isn't linked" on the case study. */
   repoUrl?: string
+  /** Public website for the project (e.g. a download page). Shown on the home card and the case study. */
+  websiteUrl?: string
 }
 
 /**

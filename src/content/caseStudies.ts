@@ -12,6 +12,9 @@ import type { CaseStudy } from '../types/project'
  * - Katha (E:\Projects\Project-Organizer, version 0.9.0, inspected 2026-11-17) and
  *   Galaw (E:\Projects\Fitness, inspected 2026-12-05) are solo projects, so their
  *   contributions describe the whole app. Their test counts come from running the suites.
+ * - Katha's release status and limitations were updated on 2026-12-12 from its GitHub releases
+ *   (v1.0.0 on 2026-12-05, v1.0.1 on 2026-12-12), its website's changelog and FAQ, and the v1.0.1
+ *   installer's signature (not signed). Features and test counts still describe version 0.9.0.
  * - Kapital and TARAKI repository links are intentionally omitted at Jester's request;
  *   Katha and Galaw link to their public repositories (ProjectSummary.repoUrl).
  */
@@ -419,12 +422,12 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     statusDetail:
-      'Katha 0.9.0 is complete and packaged as a Windows installer, but it hasn’t been publicly released yet. At this version, 632 unit and component tests and 32 end-to-end tests pass.',
+      'Katha is publicly released. Version 1.0.1 (December 2026) is a free Windows installer, available from its website and GitHub Releases. Version 1.0 added reminders and recurring tasks. When I inspected the code at version 0.9.0, 632 unit and component tests and 32 end-to-end tests passed.',
     limitations: [
       'The installer is not code-signed, so Windows SmartScreen shows a warning.',
-      'Live data is not encrypted on disk, and profiles can’t be password-protected yet. Backups are encrypted.',
-      'Reminders, recurring tasks, and time tracking are planned for later releases.',
-      'Windows only, and English only.',
+      'Live data is not encrypted on disk. Backups are encrypted only when you give them a password.',
+      'Time tracking is planned for a later release.',
+      'Windows only (Windows 10 or 11, 64-bit), and English only.',
     ],
   },
   {

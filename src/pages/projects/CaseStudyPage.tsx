@@ -139,6 +139,14 @@ export function CaseStudyPage({ slug }: CaseStudyPageProps) {
         </ProjectSection>
 
         <ProjectSection id="links" title="Links">
+          {project.websiteUrl && (
+            <p>
+              <a href={project.websiteUrl} className={styles.repoLink}>
+                Visit the {project.name} website
+              </a>
+              .
+            </p>
+          )}
           {project.repoUrl ? (
             <p>
               <a href={project.repoUrl} className={styles.repoLink}>

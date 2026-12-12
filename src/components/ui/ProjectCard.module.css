@@ -38,6 +38,11 @@
   transition: border-color var(--duration-base) var(--ease-out);
 }
 
+/* Phone screenshots: a narrow column on small screens instead of a full-width, very tall image. */
+.portrait {
+  width: 7.5rem;
+}
+
 .card:hover .thumbnail {
   border-color: var(--color-text-muted);
 }
@@ -93,8 +98,24 @@
   margin: 0;
 }
 
-.link {
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
   margin-top: var(--space-1);
+}
+
+.link {
+  font-weight: var(--weight-semibold);
+}
+
+/*
+ * A second, separate link (e.g. the project's website). It sits above the case-study link's
+ * stretched click area so it can be clicked, and keeps the standard focus ring.
+ */
+.external {
+  position: relative;
+  z-index: 1;
   font-weight: var(--weight-semibold);
 }
 
@@ -120,5 +141,9 @@
 
   .thumbnail {
     margin-top: 0.3em;
+  }
+
+  .portrait {
+    width: 100%;
   }
 }

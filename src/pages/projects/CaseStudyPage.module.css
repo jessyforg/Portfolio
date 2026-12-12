@@ -18,7 +18,7 @@
   color: var(--color-text);
 }
 
-/* A standalone link, so it gets a 24px+ target (WCAG 2.5.8) instead of the text's line height. */
+/* Standalone links in the Links section (website, source code): a 24px+ target (WCAG 2.5.8) instead of the text's line height. */
 .repoLink {
   display: inline-block;
   padding-block: var(--space-1);
